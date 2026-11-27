@@ -72,3 +72,15 @@ Desktop.ini
 /hw2/.tools/
 /hw2/.cache/
 /hw2/output/
+
+# Extras
+
+_sandbox/
+.cache/
+.tools/
+output/
+log/
+logs/
+*.log
+!/hw2/examples/results/*/pip-install.log
+/sdo_test/*.xml

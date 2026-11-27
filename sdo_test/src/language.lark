@@ -1,0 +1,17 @@
+start: binding* value
+binding: NAME ":=" value ";"
+
+?value: NUMBER      -> number
+      | STRING      -> string
+      | REFERENCE   -> reference
+      | "begin" binding* "end" -> dictionary
+
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+NUMBER: /\d*\.\d+/
+STRING: /\[\[(?s:.*?)\]\]/
+REFERENCE: /\$[_A-Z][_a-zA-Z0-9]*\$/
+COMMENT: /\{\{!--(?s:.*?)--\}\}/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
