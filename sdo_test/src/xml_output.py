@@ -1,7 +1,7 @@
 """Представление итогового значения в XML 1.0."""
 
 import re
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as Et
 
 from language import ConfigError, Value
 
@@ -10,11 +10,11 @@ INVALID_XML_CHAR = re.compile(
 )
 
 
-def fill(element: ET.Element, value: Value) -> None:
+def fill(element: Et.Element, value: Value) -> None:
     """Заполняет элемент текстом либо дочерними полями словаря."""
     if isinstance(value, dict):
         for name, child in value.items():
-            fill(ET.SubElement(element, name), child)
+            fill(Et.SubElement(element, name), child)
     else:
         if INVALID_XML_CHAR.search(value):
             raise ConfigError("значение содержит недопустимый символ XML")
@@ -23,7 +23,7 @@ def fill(element: ET.Element, value: Value) -> None:
 
 def to_xml(value: Value) -> bytes:
     """Возвращает XML с корнем config в кодировке UTF-8."""
-    root = ET.Element("config")
+    root = Et.Element("config")
     fill(root, value)
-    ET.indent(root, space="  ")
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+    Et.indent(root, space="  ")
+    return Et.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"

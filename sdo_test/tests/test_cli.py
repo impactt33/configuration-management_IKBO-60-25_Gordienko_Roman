@@ -6,7 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as Et
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -45,7 +45,7 @@ class CliTests(unittest.TestCase):
                 path = PROJECT / "examples" / f"{name}.conf"
                 process = self.convert(path)
                 self.assertEqual(process.returncode, 0, process.stderr)
-                root = ET.parse(self.result).getroot()
+                root = Et.parse(self.result).getroot()
                 self.assertEqual(root.tag, "config")
                 for key, value in fields.items():
                     self.assertEqual(root.findtext(key), value)
